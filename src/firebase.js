@@ -3,12 +3,12 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBMsW4JBTFXlENeRoCpwQd6a0s9GJtI-rI",
-  authDomain: "popcornhub-7fae4.firebaseapp.com",
-  projectId: "popcornhub-7fae4",
-  storageBucket: "popcornhub-7fae4.firebasestorage.app",
-  messagingSenderId: "1015603037009",
-  appId: "1:1015603037009:web:90b53f8bfc52969caf0970",
+  apiKey: "AIzaSyD8hSm-EMu2UL8vFLV7TV2repdk3gdSmdU",
+  authDomain: "lovable-8b5a4.firebaseapp.com",
+  projectId: "lovable-8b5a4",
+  storageBucket: "lovable-8b5a4.firebasestorage.app",
+  messagingSenderId: "669536254256",
+  appId: "1:669536254256:web:80c2fd161dee61dda670f5",
 };
 
 const app = initializeApp(firebaseConfig);

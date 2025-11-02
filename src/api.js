@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_KEY = "5eeae9d0";
+const API_KEY = "423b5507";
 const BASE_URL = "https://www.omdbapi.com/";
 
 export const fetchMovies = async (search) => {

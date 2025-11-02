@@ -16,7 +16,6 @@ const Profile = () => {
       const userReviews = snapshot.docs.map(doc => doc.data());
       setReviews(userReviews);
 
-      // Calculate stats
       if (userReviews.length > 0) {
         const avg =
           userReviews.reduce((acc, r) => acc + (r.rating || 0), 0) /
@@ -42,31 +41,35 @@ const Profile = () => {
   }, [user]);
 
   const getBadge = (total) => {
-    if (total >= 20) return "🎞️ Cinema Legend";
-    if (total >= 10) return "🎥 Film Critic";
+    if (total >= 20) return "💖 Cinema Legend";
+    if (total >= 10) return "🎬 Film Critic";
     if (total >= 5) return "🍿 Movie Buff";
     if (total >= 1) return "⭐ Popcorn Rookie";
-    return "🕶️ New Explorer";
+    return "🌟 New Explorer";
   };
 
   return (
     <div className="container text-center mt-5">
       {user ? (
-        <div className="profile-card p-4 rounded-4 text-light mx-auto" style={{
-          background: "linear-gradient(135deg, #ff1744, #000)",
-          maxWidth: "500px",
-          boxShadow: "0 0 20px rgba(255,23,68,0.5)"
-        }}>
+        <div
+          className="profile-card p-4 rounded-4 mx-auto text-purple"
+          style={{
+            background: "linear-gradient(135deg, #ffeef2, #ffd6e0)",
+            maxWidth: "500px",
+            boxShadow: "0 0 25px rgba(255,111,145,0.5)",
+            transition: "transform 0.3s ease, box-shadow 0.3s ease",
+          }}
+        >
           <img
             src={user.photoURL}
             alt="profile"
-            className="rounded-circle mb-3 border border-3 border-warning"
+            className="rounded-circle mb-3 border border-3 border-pink"
             width="120"
           />
-          <h3 className="fw-bold text-warning">{user.displayName}</h3>
-          <p className="text-light mb-2">{user.email}</p>
+          <h3 className="fw-bold text-pink">{user.displayName}</h3>
+          <p className="mb-2">{user.email}</p>
 
-          <div className="stats mt-4">
+          <div className="stats mt-4 text-purple">
             <p><strong>Total Reviews:</strong> {stats.total}</p>
             <p><strong>Average Rating:</strong> ⭐ {stats.avg}</p>
             <p><strong>Favorite Genre:</strong> 🎬 {stats.favoriteGenre}</p>
@@ -75,19 +78,23 @@ const Profile = () => {
 
           <div className="mt-4">
             <button
-              className="btn btn-outline-warning px-4"
-              onClick={() => navigator.share ? navigator.share({
-                title: "PopcornHub Profile",
-                text: `Check out my PopcornHub profile — I’m a ${getBadge(stats.total)}!`,
-                url: window.location.href
-              }) : alert("Sharing not supported on this device.")}
+              className="btn btn-outline-pink px-4"
+              onClick={() =>
+                navigator.share
+                  ? navigator.share({
+                      title: "Lovable Profile",
+                      text: `Check out my Lovable profile — I’m a ${getBadge(stats.total)}!`,
+                      url: window.location.href,
+                    })
+                  : alert("Sharing not supported on this device.")
+              }
             >
               🔗 Share Profile
             </button>
           </div>
         </div>
       ) : (
-        <p className="text-warning">You need to sign in to view your profile.</p>
+        <p className="text-purple">You need to sign in to view your profile.</p>
       )}
     </div>
   );

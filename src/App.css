@@ -1,72 +1,146 @@
+/* ======= Global Styles ======= */
 body {
-  background-color: #1c1c1c;
-  color: #f5f5f5;
+  background-color: #fff0f5; /* soft lavender-pink background */
+  color: #4b2e83; /* deep purple text */
   font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
+/* ======= Navbar ======= */
 .navbar {
-  background-color: #000;
+  background-color: #ff6f91; /* warm pink/navy gradient alternative */
 }
 
+.navbar .nav-link {
+  color: #fff !important;
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #4b2e83 !important;
+}
+
+/* ======= Buttons ======= */
 .btn-primary {
-  background-color: #e50914;
+  background-color: #ff85a2; /* soft pink */
   border: none;
+  color: #fff;
+  transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  background-color: #ffb300;
-  color: #000;
+  background-color: #ffd6e0; /* lighter hover shade */
+  color: #4b2e83;
 }
 
-a {
-  color: hsl(50, 100%, 50%);
+.btn-outline-warning {
+  color: #4b2e83;
+  border-color: #ff85a2;
 }
-body {
-  background-color: #121212;
+
+.btn-outline-warning:hover {
+  background-color: #ff85a2;
   color: #fff;
+  border-color: #ff85a2;
 }
-input.form-control {
-  background-color: #1f1f1f;
-  color: white;
-  border: 1px solid #ff1744;
+
+/* ======= Links ======= */
+a {
+  color: #ff6f91;
+  transition: color 0.3s ease;
 }
-input.form-control::placeholder {
-  color: #bbb;
+
+a:hover {
+  color: #ff85a2;
+  text-decoration: none;
 }
+
+/* ======= Inputs ======= */
+input.form-control,
+textarea.form-control,
+select.form-select {
+  background-color: #ffeef2; /* light pink input background */
+  color: #4b2e83;
+  border: 1px solid #ff85a2;
+  transition: all 0.3s ease;
+}
+
+input.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: #a066a3; /* soft muted purple for placeholders */
+}
+
+/* ======= Profile Cards ======= */
 .profile-card {
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: rgba(255, 182, 193, 0.1);
+  padding: 2rem;
+  border-radius: 1rem;
 }
 .profile-card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255, 111, 145, 0.5);
 }
-.review-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.review-card:hover {
-  transform: scale(1.02);
-  box-shadow: 0 0 15px rgba(255, 23, 68, 0.4);
-}
-.feature-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.feature-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 0 20px rgba(255,23,68,0.5);
-}
+
+/* ======= Review Cards ======= */
 .review-card {
   cursor: pointer;
   transform: translateY(0);
-  box-shadow: 0 0 5px rgba(255,23,68,0.2);
+  box-shadow: 0 0 5px rgba(255, 111, 145, 0.2);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  background-color: rgba(255, 111, 145, 0.05);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
 
 .review-card:hover {
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 0 25px rgba(255,23,68,0.6);
-  background: rgba(255,23,68,0.15);
+  box-shadow: 0 0 25px rgba(255, 111, 145, 0.5);
+  background: rgba(255, 182, 193, 0.15);
 }
 
+/* ======= Feature Cards ======= */
+.feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: rgba(255, 182, 193, 0.1);
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255, 111, 145, 0.5);
+}
+
+/* ======= Badges ======= */
 .badge {
   font-size: 0.9rem;
   padding: 0.5em 0.7em;
+  background-color: #ff85a2;
+  color: #fff;
+  border-radius: 0.5rem;
+}
+
+/* ======= Footer ======= */
+footer {
+  background-color: #ff6f91;
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ======= Miscellaneous ======= */
+.text-light {
+  color: #4b2e83 !important;
+}
+
+.text-warning {
+  color: #ff6f91 !important;
+}
+
+.card {
+  border-radius: 1rem;
 }
